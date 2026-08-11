@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050505;
+}
+
+/* Un fondo negro con un leve halo para dar profundidad */
+body {
+    background:
+        radial-gradient(circle at 50% 45%, #17000c 0%, #050505 60%, #000 100%);
+}
+
+#scene {
+    position: fixed;
+    inset: 0;
+}
+
+#scene canvas {
+    display: block;
+}
+
+/* El SVG solo sirve como "molde", no debe verse */
+#heart-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* Mensaje centrado que aparece cuando el corazón queda formado */
+#mensaje {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0;
+    z-index: 10;
+    opacity: 0;
+    /* GSAP lo lleva de 0 a 1 y de vuelta */
+    pointer-events: none;
+    /* no estorba al clic */
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: 3.4vh;
+    /* AJUSTA ESTE VALOR: súbelo/bájalo para que el texto toque los lados del corazón */
+    line-height: 1.35;
+    color: #ffe1f0;
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.7),
+        0 0 22px rgba(255, 45, 136, 0.9),
+        0 0 40px rgba(255, 45, 136, 0.6);
+}

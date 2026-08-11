@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corazón de partículas</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Contenedor donde se dibuja la animación (Three.js) -->
+    <div id="scene"></div>
+
+    <!-- Mensaje que aparece cuando el corazón queda formado -->
+    <div id="mensaje">Cuídate, come y<br>toma mucha aguita, TE AMO &hearts;</div>
+
+    <!--
+      Forma del corazón como SVG oculto.
+      El código lee este <path> con getTotalLength() / getPointAtLength()
+      para saber por dónde colocar las partículas. Puedes cambiar el "d"
+      por cualquier otra silueta (una estrella, una letra, un logo...).
+    -->
+    <svg id="heart-svg" width="0" height="0" viewBox="0 0 32 29.6" aria-hidden="true">
+        <path id="heart-path" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4
+           c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" />
+    </svg>
+
+    <!-- Librerías desde CDN (no requieren instalación) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
