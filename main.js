@@ -99,6 +99,29 @@ const material = new THREE.PointsMaterial({
 const puntos = new THREE.Points(geometry, material);
 scene.add(puntos);
 
+// --- Escala responsive ---
+// El corazón se adapta al ancho y alto disponibles.
+function actualizarEscalaResponsive() {
+    const ancho = window.innerWidth;
+    const alto = window.innerHeight;
+
+    const factorAncho = ancho / 720;
+    const factorAlto = alto / 820;
+    let escalaResponsive = Math.min(factorAncho, factorAlto);
+
+    if (ancho <= 600) {
+        escalaResponsive *= 0.88;
+    } else if (ancho <= 900) {
+        escalaResponsive *= 0.94;
+    }
+
+    escalaResponsive = Math.max(0.42, Math.min(1.35, escalaResponsive));
+
+    puntos.scale.set(escalaResponsive, escalaResponsive, escalaResponsive);
+}
+
+actualizarEscalaResponsive();
+
 // --- 3: animación (GSAP) ---
 // Tiempos del mensaje (segundos)
 const MSG_APARECE = 0.8;   // cuánto tarda en aparecer
@@ -163,7 +186,11 @@ animate();
 window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
+
+    actualizarEscalaResponsive();
 });
 
 // --- Utilidad: textura circular suave para cada partícula ---
